@@ -78,7 +78,7 @@
     /* ===== THE CARD ===== */
     .card {
       position: relative; z-index: 1;
-      width: 100%; max-width: 760px;
+      width: 100%; max-width: 880px;
       background: var(--panel);
       border: 3px solid var(--border);
       box-shadow: 6px 6px 0 var(--dark), 0 0 50px rgba(74,111,165,0.18);
@@ -103,9 +103,9 @@
     .profile {
       display: grid;
       grid-template-columns: auto 1fr;
-      gap: 26px;
+      gap: 32px;
       align-items: center;
-      padding: 30px 30px 26px;
+      padding: 38px 42px 34px;
       background: var(--bg2);
       border-bottom: 3px solid var(--border);
       position: relative; overflow: hidden;
@@ -158,9 +158,9 @@
     .role { margin-top: 10px; font-size: 13px; color: var(--text2); line-height: 1.7; }
 
     /* ----- body ----- */
-    .content { padding: 6px 30px 30px; }
+    .content { padding: 10px 42px 40px; }
 
-    .section-header { display: flex; align-items: center; gap: 12px; margin: 30px 0 16px; }
+    .section-header { display: flex; align-items: center; gap: 14px; margin: 38px 0 20px; }
     .section-title { font-family: var(--pixel); font-size: 9px; white-space: nowrap; }
     .section-line {
       flex: 1; height: 3px;
@@ -174,9 +174,10 @@
 
     .intro { font-size: 13px; line-height: 1.9; color: var(--text2); }
     .intro strong { color: var(--text); font-weight: 500; }
+    .intro + .intro { margin-top: 16px; }
 
     /* ----- contact buttons ----- */
-    .contacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .contacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
     .contact {
       position: relative; top: 0;
       display: flex; align-items: center; gap: 12px;
@@ -206,7 +207,7 @@
       display: grid; grid-template-columns: 1fr 1fr; gap: 0;
       border: 2px solid var(--border); background: var(--bg2);
     }
-    .stat { padding: 12px 14px; border-bottom: 2px dashed rgba(74,111,165,.5); }
+    .stat { padding: 14px 18px; border-bottom: 2px dashed rgba(74,111,165,.5); }
     .stat:nth-child(odd) { border-right: 2px dashed rgba(74,111,165,.5); }
     .stat:nth-last-child(-n+2) { border-bottom: none; }
     .stat small {
@@ -243,7 +244,7 @@
     .chip:hover { background: var(--grass); border-color: var(--grass); color: var(--dark); box-shadow: none; transform: translate(1px,1px); }
 
     /* ----- projects with images ----- */
-    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
     .project {
       position: relative; top: 0;
       display: flex; flex-direction: column;
@@ -253,7 +254,7 @@
       overflow: hidden; transition: transform .1s, box-shadow .1s, border-color .2s;
     }
     .project:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--dark); border-color: var(--grass); }
-    .project .thumb { position: relative; height: 110px; background: var(--dark); border-bottom: 2px solid var(--border); overflow: hidden; }
+    .project .thumb { position: relative; height: 140px; background: var(--dark); border-bottom: 2px solid var(--border); overflow: hidden; }
     .project img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.45) contrast(1.1); transition: filter .3s, transform .3s; }
     .project:hover img { filter: saturate(0.85); transform: scale(1.05); }
     .project .thumb::after {
@@ -266,7 +267,7 @@
     .project h3::after { content: " →"; color: var(--grass); }
 
     /* ----- buttons & footer ----- */
-    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 38px; }
     .btn {
       position: relative; top: 0;
       font-family: var(--pixel); font-size: 8px;
@@ -281,7 +282,7 @@
 
     footer {
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-      padding: 14px 30px;
+      padding: 16px 42px;
       border-top: 3px solid var(--border); background: var(--dark);
       font-family: var(--pixel); font-size: 6px; color: var(--text3); line-height: 1.8;
     }
@@ -336,6 +337,19 @@
       I'm designing a PostgreSQL schema, building a Flask backend or writing a small game engine in C++.
       I'm looking for <strong>software engineering internships</strong> where I can build real things,
       learn quickly and help solve difficult problems.
+    </p>
+    <p class="intro">
+      My journey to NTUT started in <strong>hard mode</strong>. Because I was technically a foreigner,
+      Covid restrictions kept me out of Taiwan until late October, right in the middle of my first
+      semester and at the start of midterms. For the first two months I attended classes online from
+      England. Because of the time difference, I woke up at <strong>3 a.m.</strong> to follow lectures
+      taught in Chinese, in a school system I was completely new to.
+    </p>
+    <p class="intro">
+      To call it a learning experience would be an understatement, but it got me here. It taught me
+      to adapt quickly and keep going when things are unfamiliar. Now I'm in Taipei, working towards
+      my goals of <strong>growing as a computer scientist</strong> and
+      <strong>improving my Chinese</strong> every day.
     </p>
 
     <!-- ========== CONTACT ========== -->
