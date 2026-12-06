@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abdulahad Aswat 柳艾德 | Digital Business Card</title>
+  <meta name="description" content="Digital business card of Abdulahad Aswat, CSIE undergraduate at NTUT and full-stack / AI developer.">
+
+  <!-- Images are loaded from my portfolio site so this file works on its own -->
+  <link rel="icon" href="https://mraaaswat.github.io/My-Introduction/assets/icon.jpg">
+
+  <!-- Same fonts as my portfolio: a pixel font for headings, a clean mono font for text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== COLOURS (matched to my portfolio, with my favourite grassy green) ===== */
+    :root {
+      --bg:      #1a1c2c;
+      --bg2:     #252840;
+      --panel:   #2d3a4a;
+      --border:  #4a6fa5;
+      --text:    #c8e0f0;
+      --text2:   #8bbcd6;
+      --text3:   #7fa0d6;
+      --grass:   #6abe30;   /* favourite colour: grassy green */
+      --grass2:  #8fd45a;
+      --purple:  #6a4c93;
+      --purple-text: #b89fd6;
+      --dark:    #0f1020;
+      --pixel: 'Press Start 2P', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    ::selection { background: var(--grass); color: var(--dark); }
+    :focus-visible { outline: 2px dashed var(--grass); outline-offset: 3px; }
+
+    body {
+      font-family: 'DM Mono', monospace;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 16px;
+      overflow-x: hidden;
+    }
+
+    /* soft coloured glows */
+    body::after {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%,   rgba(106,76,147,0.20) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 100% 100%, rgba(74,111,165,0.14) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 0% 80%,   rgba(106,190,48,0.10) 0%, transparent 50%);
+    }
+    /* slowly scrolling grid */
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(rgba(74,111,165,0.10) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74,111,165,0.10) 1px, transparent 1px),
+        linear-gradient(rgba(74,111,165,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74,111,165,0.04) 1px, transparent 1px);
+      background-size: 128px 128px, 128px 128px, 32px 32px, 32px 32px;
+      animation: gridScroll 16s linear infinite;
+    }
+    @keyframes gridScroll {
+      to { background-position: 128px 128px, 128px 128px, 32px 32px, 32px 32px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+
+    /* ===== THE CARD ===== */
+    .card {
+      position: relative; z-index: 1;
+      width: 100%; max-width: 760px;
+      background: var(--panel);
+      border: 3px solid var(--border);
+      box-shadow: 6px 6px 0 var(--dark), 0 0 50px rgba(74,111,165,0.18);
+      animation: fadeUp .5s ease both;
+    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+    /* top bar, like a window title */
+    .titlebar {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 10px 16px;
+      background: var(--dark);
+      border-bottom: 3px solid var(--border);
+      font-family: var(--pixel); font-size: 8px;
+    }
+    .titlebar .brand { color: var(--grass); }
+    .titlebar .dots { display: flex; gap: 6px; }
+    .titlebar .dots i { width: 8px; height: 8px; background: var(--border); display: block; }
+    .titlebar .dots i:last-child { background: var(--grass); }
+
+    /* ----- profile row ----- */
+    .profile {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 26px;
+      align-items: center;
+      padding: 30px 30px 26px;
+      background: var(--bg2);
+      border-bottom: 3px solid var(--border);
+      position: relative; overflow: hidden;
+    }
+    .profile::before {
+      content: ""; position: absolute; top: -50px; left: -50px; width: 220px; height: 220px;
+      background: radial-gradient(circle, rgba(106,190,48,0.16) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .avatar {
+      position: relative;
+      width: 120px; height: 120px;
+      border: 3px solid var(--border);
+      box-shadow: 4px 4px 0 var(--dark);
+      background: var(--dark);
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--pixel); font-size: 22px; color: var(--grass);
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.65) contrast(1.1); }
+    /* retro dither pattern over the photo */
+    .avatar::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='2' height='2' fill='rgba(26,28,44,0.25)'/%3E%3Crect width='2' height='2' x='2' y='2' fill='rgba(26,28,44,0.25)'/%3E%3C/svg%3E");
+    }
+
+    .status {
+      font-family: var(--pixel); font-size: 8px; color: var(--grass);
+      display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
+    }
+    .status::before {
+      content: ""; width: 8px; height: 8px; background: var(--grass);
+      animation: blink 1.4s step-start infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    h1 {
+      font-family: var(--pixel);
+      font-size: clamp(15px, 3vw, 22px);
+      line-height: 1.6;
+      text-shadow: 3px 3px 0 var(--dark);
+    }
+    h1 .zh {
+      display: block;
+      font-family: 'DM Mono', "Microsoft JhengHei", sans-serif;
+      font-size: 15px; font-weight: 500;
+      color: var(--grass2); letter-spacing: 4px; text-shadow: none;
+    }
+    .role { margin-top: 10px; font-size: 13px; color: var(--text2); line-height: 1.7; }
+
+    /* ----- body ----- */
+    .content { padding: 6px 30px 30px; }
+
+    .section-header { display: flex; align-items: center; gap: 12px; margin: 30px 0 16px; }
+    .section-title { font-family: var(--pixel); font-size: 9px; white-space: nowrap; }
+    .section-line {
+      flex: 1; height: 3px;
+      background: repeating-linear-gradient(90deg, var(--border) 0 6px, transparent 6px 12px);
+    }
+    .badge {
+      font-family: var(--pixel); font-size: 6px;
+      padding: 5px 8px; background: var(--purple); color: #fff;
+      border: 2px solid var(--dark); box-shadow: 2px 2px 0 var(--dark);
+    }
+
+    .intro { font-size: 13px; line-height: 1.9; color: var(--text2); }
+    .intro strong { color: var(--text); font-weight: 500; }
+
+    /* ----- contact buttons ----- */
+    .contacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .contact {
+      position: relative; top: 0;
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 12px;
+      background: var(--bg2);
+      border: 2px solid var(--border);
+      box-shadow: 3px 3px 0 var(--dark);
+      color: var(--text); text-decoration: none;
+      font-size: 12px; word-break: break-all;
+      transition: all .1s;
+    }
+    .contact:hover { border-color: var(--grass); box-shadow: none; top: 2px; left: 2px; }
+    .contact .icon {
+      width: 30px; height: 30px; flex-shrink: 0;
+      background: var(--grass); color: var(--dark);
+      border: 2px solid var(--dark);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .contact .icon svg { width: 15px; height: 15px; fill: currentColor; }
+    .contact small {
+      display: block; font-family: var(--pixel); font-size: 6px;
+      color: var(--purple-text); margin-bottom: 4px; word-break: normal;
+    }
+
+    /* ----- player stats ----- */
+    .stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+      border: 2px solid var(--border); background: var(--bg2);
+    }
+    .stat { padding: 12px 14px; border-bottom: 2px dashed rgba(74,111,165,.5); }
+    .stat:nth-child(odd) { border-right: 2px dashed rgba(74,111,165,.5); }
+    .stat:nth-last-child(-n+2) { border-bottom: none; }
+    .stat small {
+      display: block; font-family: var(--pixel); font-size: 6px;
+      color: var(--purple-text); margin-bottom: 7px;
+    }
+    .stat span { font-size: 12px; line-height: 1.6; }
+
+    /* favourite colour "item" */
+    .swatch {
+      display: inline-block; width: 12px; height: 12px; vertical-align: -1px; margin-right: 6px;
+      background: var(--grass); border: 2px solid var(--dark); box-shadow: 0 0 8px rgba(106,190,48,.6);
+    }
+
+    /* XP bar under the stats */
+    .xp { margin-top: 14px; font-family: var(--pixel); font-size: 7px; color: var(--text3); }
+    .xp-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .xp-track { height: 12px; border: 2px solid var(--border); background: var(--dark); padding: 2px; }
+    .xp-fill {
+      height: 100%; width: 80%;
+      background: repeating-linear-gradient(90deg, var(--grass) 0 8px, var(--grass2) 8px 10px);
+      animation: fill 1.4s steps(12) both .4s;
+    }
+    @keyframes fill { from { width: 0; } }
+
+    /* ----- skills ----- */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      font-family: var(--pixel); font-size: 7px;
+      padding: 8px 10px; color: var(--text2);
+      background: var(--bg2); border: 2px solid var(--border);
+      box-shadow: 2px 2px 0 var(--dark); transition: all .1s;
+    }
+    .chip:hover { background: var(--grass); border-color: var(--grass); color: var(--dark); box-shadow: none; transform: translate(1px,1px); }
+
+    /* ----- projects with images ----- */
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .project {
+      position: relative; top: 0;
+      display: flex; flex-direction: column;
+      background: var(--bg2); border: 2px solid var(--border);
+      box-shadow: 3px 3px 0 var(--dark);
+      color: var(--text); text-decoration: none;
+      overflow: hidden; transition: transform .1s, box-shadow .1s, border-color .2s;
+    }
+    .project:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--dark); border-color: var(--grass); }
+    .project .thumb { position: relative; height: 110px; background: var(--dark); border-bottom: 2px solid var(--border); overflow: hidden; }
+    .project img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.45) contrast(1.1); transition: filter .3s, transform .3s; }
+    .project:hover img { filter: saturate(0.85); transform: scale(1.05); }
+    .project .thumb::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='2' height='2' fill='rgba(26,28,44,0.3)'/%3E%3Crect width='2' height='2' x='2' y='2' fill='rgba(26,28,44,0.3)'/%3E%3C/svg%3E");
+    }
+    .project .info { padding: 12px 14px 14px; }
+    .project .tag { font-family: var(--pixel); font-size: 6px; color: var(--purple-text); margin-bottom: 8px; }
+    .project h3 { font-family: var(--pixel); font-size: 8px; line-height: 1.8; }
+    .project h3::after { content: " →"; color: var(--grass); }
+
+    /* ----- buttons & footer ----- */
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    .btn {
+      position: relative; top: 0;
+      font-family: var(--pixel); font-size: 8px;
+      padding: 12px 16px; text-decoration: none; cursor: pointer;
+      background: none; border: 2px solid; box-shadow: 3px 3px 0 var(--dark);
+      transition: all .1s;
+    }
+    .btn-primary { border-color: var(--grass); color: var(--grass); }
+    .btn-primary:hover { background: var(--grass); color: var(--dark); box-shadow: none; top: 2px; }
+    .btn-outline { border-color: var(--border); color: var(--text2); }
+    .btn-outline:hover { background: var(--bg2); box-shadow: none; top: 2px; }
+
+    footer {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding: 14px 30px;
+      border-top: 3px solid var(--border); background: var(--dark);
+      font-family: var(--pixel); font-size: 6px; color: var(--text3); line-height: 1.8;
+    }
+    footer span:last-child { color: var(--grass); }
+
+    /* ----- small screens ----- */
+    @media (max-width: 600px) {
+      .profile { grid-template-columns: 1fr; padding: 24px 20px; }
+      .avatar { width: 96px; height: 96px; }
+      .content { padding: 4px 20px 24px; }
+      .stats, .projects { grid-template-columns: 1fr; }
+      .stat:nth-child(odd) { border-right: none; }
+      .stat:nth-last-child(2) { border-bottom: 2px dashed rgba(74,111,165,.5); }
+      footer { padding: 14px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<main class="card">
+
+  <!-- ========== TITLE BAR ========== -->
+  <div class="titlebar">
+    <span class="brand">ABDULAHAD.EXE</span>
+    <span class="dots"><i></i><i></i><i></i></span>
+  </div>
+
+  <!-- ========== PROFILE ========== -->
+  <section class="profile">
+    <div class="avatar">
+      <!-- If the photo can't load, my initials "AA" show instead -->
+      <img src="https://mraaaswat.github.io/My-Introduction/assets/profile.jpg"
+           alt="Photo of Abdulahad Aswat"
+           onerror="this.parentElement.textContent='AA';">
+    </div>
+    <div>
+      <div class="status">PLAYER 1 — READY</div>
+      <h1>ABDULAHAD ASWAT<span class="zh">柳艾德</span></h1>
+      <p class="role">Full-Stack &amp; AI Developer<br>CSIE Undergraduate · National Taipei University of Technology</p>
+    </div>
+  </section>
+
+  <section class="content">
+
+    <!-- ========== INTRO ========== -->
+    <div class="section-header">
+      <span class="section-title">ABOUT</span><span class="section-line"></span><span class="badge">P1</span>
+    </div>
+    <p class="intro">
+      I'm a <strong>Computer Science &amp; Information Engineering</strong> student who likes crossing
+      boundaries between software layers. One week I'm fine-tuning a transformer model, the next
+      I'm designing a PostgreSQL schema, building a Flask backend or writing a small game engine in C++.
+      I'm looking for <strong>software engineering internships</strong> where I can build real things,
+      learn quickly and help solve difficult problems.
+    </p>
+
+    <!-- ========== CONTACT ========== -->
+    <div class="section-header">
+      <span class="section-title">CONTACT</span><span class="section-line"></span>
+    </div>
+    <div class="contacts">
+      <a class="contact" href="mailto:a.aswatliu@gmail.com">
+        <span class="icon"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
+        <span><small>EMAIL</small>a.aswatliu@gmail.com</span>
+      </a>
+      <a class="contact" href="https://github.com/MrAAAswat" target="_blank" rel="noopener">
+        <span class="icon"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></span>
+        <span><small>GITHUB</small>github.com/MrAAAswat</span>
+      </a>
+      <a class="contact" href="https://www.linkedin.com/in/abdulahad-aswat-profilepage/" target="_blank" rel="noopener">
+        <span class="icon"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></span>
+        <span><small>LINKEDIN</small>abdulahad-aswat</span>
+      </a>
+      <a class="contact" href="https://mraaaswat.github.io/My-Introduction/" target="_blank" rel="noopener">
+        <span class="icon"><svg viewBox="0 0 24 24"><path d="M3 3h18v14H3V3zm2 2v10h14V5H5zm3 14h8v2H8v-2z"/></svg></span>
+        <span><small>PORTFOLIO</small>mraaaswat.github.io</span>
+      </a>
+      <!-- Want your phone number on the card? Delete this line and the "end" line below.
+      <a class="contact" href="tel:+886907400009">
+        <span class="icon"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span>
+        <span><small>PHONE</small>+886 907 400 009</span>
+      </a>
+      end -->
+    </div>
+
+    <!-- ========== PLAYER STATS ========== -->
+    <div class="section-header">
+      <span class="section-title">PLAYER STATS</span><span class="section-line"></span>
+    </div>
+    <div class="stats">
+      <div class="stat"><small>FAV COLOUR</small><span><i class="swatch"></i>Grassy green</span></div>
+      <div class="stat"><small>HOME BASE</small><span>New Taipei City, Taiwan</span></div>
+      <div class="stat"><small>LANGUAGES</small><span>English (native) · Mandarin</span></div>
+      <div class="stat"><small>GUILD</small><span>CSIE · NTUT</span></div>
+      <div class="stat"><small>INTERESTS</small><span>Botany · Sports analytics · Esports · 20th-century history</span></div>
+      <div class="stat"><small>SIDE QUEST</small><span>Volunteer teacher for young learners since 2023</span></div>
+      <div class="stat"><small>ACHIEVEMENT</small><span>AWS Cloud Practitioner Essentials</span></div>
+      <div class="stat"><small>POWERED BY</small><span>Caffeine ☕ &amp; curiosity</span></div>
+    </div>
+    <div class="xp">
+      <div class="xp-row"><span>DEGREE PROGRESS</span><span>GRADUATING JUN 2027</span></div>
+      <div class="xp-track"><div class="xp-fill"></div></div>
+    </div>
+
+    <!-- ========== SKILLS ========== -->
+    <div class="section-header">
+      <span class="section-title">SKILLS</span><span class="section-line"></span>
+    </div>
+    <div class="chips">
+      <span class="chip">PYTHON</span>
+      <span class="chip">PYTORCH</span>
+      <span class="chip">HUGGING FACE</span>
+      <span class="chip">FLASK</span>
+      <span class="chip">POSTGRESQL</span>
+      <span class="chip">C#</span>
+      <span class="chip">ASP.NET</span>
+      <span class="chip">NODE.JS</span>
+      <span class="chip">JAVASCRIPT</span>
+      <span class="chip">HTML/CSS</span>
+      <span class="chip">C++</span>
+      <span class="chip">VHDL</span>
+      <span class="chip">GIT</span>
+    </div>
+
+    <!-- ========== PROJECTS ========== -->
+    <div class="section-header">
+      <span class="section-title">TOP PICKS</span><span class="section-line"></span><span class="badge">★ 4</span>
+    </div>
+    <div class="projects">
+      <a class="project" href="https://github.com/MrAAAswat/Sentiment-analysis" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://mraaaswat.github.io/My-Introduction/assets/projects/SentimentAnalysisBERT.png" alt="Sentiment Analysis with BERT" loading="lazy" onerror="this.remove()"></div>
+        <div class="info"><div class="tag">★ PYTHON • NLP</div><h3>SENTIMENT ANALYSIS WITH BERT</h3></div>
+      </a>
+      <a class="project" href="https://github.com/MrAAAswat/EchoBotV2" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://mraaaswat.github.io/My-Introduction/assets/projects/echobotv2.png" alt="EchoBot V2" loading="lazy" onerror="this.remove()"></div>
+        <div class="info"><div class="tag">★ GPT-2 → QWEN3</div><h3>ECHOBOT V2</h3></div>
+      </a>
+      <a class="project" href="https://github.com/MrAAAswat/PokemonLikeEngine" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://mraaaswat.github.io/My-Introduction/assets/projects/pokemon-engine.png" alt="Pokémon-Like Engine battle screen" loading="lazy"
+             onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/MrAAAswat/PokemonLikeEngine/main/ScreenShots/BattleSystem.png'"></div>
+        <div class="info"><div class="tag">★ C++ • SDL2 • OPENGL</div><h3>POKÉMON-LIKE ENGINE</h3></div>
+      </a>
+      <a class="project" href="https://github.com/MrAAAswat/SimpleCPU-with-VHDL-" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://mraaaswat.github.io/My-Introduction/assets/projects/pipelined-cpu.png" alt="Pipelined CPU" loading="lazy" onerror="this.remove()"></div>
+        <div class="info"><div class="tag">★ VHDL</div><h3>PIPELINED CPU</h3></div>
+      </a>
+    </div>
+
+    <!-- ========== BUTTONS ========== -->
+    <div class="actions">
+      <button class="btn btn-primary" id="saveContact">▶ SAVE CONTACT</button>
+      <a class="btn btn-outline" href="https://mraaaswat.github.io/My-Introduction/" target="_blank" rel="noopener">FULL PORTFOLIO</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 ABDULAHAD ASWAT</span>
+    <span>PRESS START TO CONNECT_</span>
+  </footer>
+</main>
+
+<script>
+  // "Save contact" button: downloads a contact file (.vcf) that phones and
+  // address books can import.
+  document.getElementById('saveContact').addEventListener('click', function () {
+    var vcard = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'N:Aswat;Abdulahad;;;',
+      'FN:Abdulahad Aswat',
+      'TITLE:Full-Stack & AI Developer',
+      'ORG:National Taipei University of Technology (CSIE)',
+      'EMAIL:a.aswatliu@gmail.com',
+      'URL:https://mraaaswat.github.io/My-Introduction/',
+      'ADR:;;;New Taipei City;;;Taiwan',
+      'END:VCARD'
+    ].join('\r\n');
+    var blob = new Blob([vcard], { type: 'text/vcard' });
+    var link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'Abdulahad-Aswat.vcf';
+    link.click();
+    URL.revokeObjectURL(link.href);
+  });
+</script>
+</body>
+</html>
